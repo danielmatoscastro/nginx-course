@@ -35,3 +35,36 @@ services:
       - server-1
       - server-2
       - server-3
+
+  nginx-virtual-hosts:
+    image: nginx:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./virtual-hosts/conf.d:/etc/nginx/conf.d
+      - ./mysite:/var/www/example.com/html:ro
+      - ./virtual-hosts/404.html:/usr/share/nginx/html/404.html:ro
+
+  nginx-auth-basic:
+    image: nginx:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./auth-basic/conf.d:/etc/nginx/conf.d
+      - ./auth-basic/.htpasswd:/etc/nginx/.htpasswd:ro
+      - ./auth-basic/admin.html:/usr/share/nginx/html/admin.html:ro
+
+  nginx-ssl:
+    image: nginx:latest
+    ports:
+      - "8443:443"
+    volumes:
+      - ./ssl/etc/nginx/conf.d:/etc/nginx/conf.d
+      - ./ssl/etc/nginx/ssl:/etc/nginx/ssl:ro
+
+  nginx-rewriting:
+    image: nginx:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./rewriting/etc/nginx/conf.d:/etc/nginx/conf.d
