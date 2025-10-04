@@ -68,3 +68,12 @@ services:
       - "8080:8080"
     volumes:
       - ./rewriting/etc/nginx/conf.d:/etc/nginx/conf.d
+
+  nginx-http-to-https:
+    image: nginx:latest
+    ports:
+      - "8080:8080"
+      - "443:443"
+    volumes:
+      - ./http-to-https/etc/nginx/conf.d:/etc/nginx/conf.d
+      - ./http-to-https/etc/nginx/ssl:/etc/nginx/ssl:ro
