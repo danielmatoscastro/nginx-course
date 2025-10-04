@@ -1,0 +1,8 @@
+services:
+  nginx-static-content:
+    image: nginx:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nginx-static-content.conf:/etc/nginx/nginx.conf
+      - ./mysite:/var/www/html/mysite:ro
