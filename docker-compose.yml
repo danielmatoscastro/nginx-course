@@ -6,3 +6,32 @@ services:
     volumes:
       - ./nginx-static-content.conf:/etc/nginx/nginx.conf
       - ./mysite:/var/www/html/mysite:ro
+
+  server-1:
+    build:
+      context: ./server
+    ports:
+      - "1111:3000"
+
+  server-2:
+    build:
+      context: ./server
+    ports:
+      - "2222:3000"
+
+  server-3:
+    build:
+      context: ./server
+    ports:
+      - "3333:3000"
+
+  nginx-load-balancer:
+    image: nginx:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nginx-load-balancer.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - server-1
+      - server-2
+      - server-3
