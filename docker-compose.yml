@@ -12,18 +12,24 @@ services:
       context: ./server
     ports:
       - "1111:3000"
+    volumes:
+      - ./reverse-proxy/var/www/photos.example.com:/var/www/photos.example.com
 
   server-2:
     build:
       context: ./server
     ports:
       - "2222:3000"
+    volumes:
+      - ./reverse-proxy/var/www/photos.example.com:/var/www/photos.example.com
 
   server-3:
     build:
       context: ./server
     ports:
       - "3333:3000"
+    volumes:
+      - ./reverse-proxy/var/www/photos.example.com:/var/www/photos.example.com
 
   nginx-load-balancer:
     image: nginx:latest
@@ -77,3 +83,13 @@ services:
     volumes:
       - ./http-to-https/etc/nginx/conf.d:/etc/nginx/conf.d
       - ./http-to-https/etc/nginx/ssl:/etc/nginx/ssl:ro
+
+  nginx-reverse-proxy:
+    image: nginx:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./reverse-proxy/etc/nginx/conf.d:/etc/nginx/conf.d
+      - ./reverse-proxy/var/www/photos.example.com:/var/www/photos.example.com
+    depends_on:
+      - server-1
