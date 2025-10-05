@@ -107,3 +107,11 @@ services:
       - "8080:80"
     volumes:
       - ./performance/etc/nginx/nginx.conf:/etc/nginx/nginx.conf
+
+  nginx-http2:
+    image: nginx:latest
+    ports:
+      - "8443:443"
+    volumes:
+      - ./http2/etc/nginx/conf.d:/etc/nginx/conf.d
+      - ./http2/etc/nginx/ssl:/etc/nginx/ssl:ro
