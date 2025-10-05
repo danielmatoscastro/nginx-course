@@ -93,3 +93,10 @@ services:
       - ./reverse-proxy/var/www/photos.example.com:/var/www/photos.example.com
     depends_on:
       - server-1
+
+  nginx-compression:
+    image: nginx:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./compression/etc/nginx/conf.d:/etc/nginx/conf.d
