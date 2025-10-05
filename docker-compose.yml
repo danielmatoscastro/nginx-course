@@ -100,3 +100,10 @@ services:
       - "8080:8080"
     volumes:
       - ./compression/etc/nginx/conf.d:/etc/nginx/conf.d
+
+  nginx-performance:
+    image: nginx:latest
+    ports:
+      - "8080:80"
+    volumes:
+      - ./performance/etc/nginx/nginx.conf:/etc/nginx/nginx.conf
